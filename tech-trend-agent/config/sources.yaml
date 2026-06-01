@@ -1,0 +1,55 @@
+# 기술 동향 모니터링 소스 목록
+# 채널 ID 확인: .claude/skills/fetch-sources/references/rss_url_patterns.md 참조
+
+settings:
+  max_lookback_hours: 720     # 수집 창 최대값 (30일). 실제 창 = min(이전 실행 이후, 이 값)
+  max_items_per_source: 5     # 소스당 최대 새 아이템 수 (seen 필터링 후 기준)
+  output_dir: output
+  state_dir: state
+
+# ── YouTube 채널 ──────────────────────────────────────────────────────────────
+youtube_channels:
+  - name: "Andrej Karpathy"
+    channel_id: "UCXUPKJO5MZQN11PqgIvyuvQ"
+    rss_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ"
+    priority: high
+    fetch_description: false
+    always_include_latest: 3   # seen 이전이라도 최신 N개 포함 (첫 실행 시 유용)
+
+  - name: "Y Combinator"
+    channel_id: "UCcefcZRL2oaA_uBNeo5UOWg"
+    rss_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCcefcZRL2oaA_uBNeo5UOWg"
+    priority: high
+    fetch_description: false
+    always_include_latest: 3
+
+# ── 기술 사이트 ───────────────────────────────────────────────────────────────
+# type: rss   → feedparser 처리 (fetch_rss.py)
+# type: scrape → BeautifulSoup 처리 (scrape_web.py)
+
+websites:
+  - name: "Hacker News (테크/비즈)"
+    url: "https://hnrss.org/newest?q=startup+business+tech&count=20"
+    type: rss
+    priority: high
+
+  - name: "TechCrunch"
+    url: "https://techcrunch.com/feed/"
+    type: rss
+    priority: high
+
+  - name: "The Verge"
+    url: "https://www.theverge.com/rss/index.xml"
+    type: rss
+    priority: medium
+
+# ── 소스 추가 방법 ────────────────────────────────────────────────────────────
+# YouTube : channel_id + rss_url 업데이트
+# RSS 사이트: type: rss, url: 피드 URL
+# 스크래핑 사이트:
+#   type: scrape
+#   scrape_selector: ".card"      # 항목 컨테이너
+#   title_selector:  "h2 a"
+#   link_selector:   "h2 a"
+#   desc_selector:   "p"
+#   max_items: 15
